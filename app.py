@@ -56,6 +56,11 @@ app.register_blueprint(items_app)
 app.register_blueprint(cart_app,
                        url_prefix="/cart")
 
+@app.route("/important")
+def important():
+    return "Ну дуже важливо"
+
+
 @app.errorhandler(404)
 def page_not_found(error):
     return render_template("404.html")

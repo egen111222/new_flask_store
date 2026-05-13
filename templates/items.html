@@ -1,0 +1,22 @@
+{%extends 'layout.html' %}
+
+
+{%  block content %}
+<h2>Вивід Товарів</h2>
+
+<div class="row row-cols-4">
+	{%for item in items %}
+	<div class="col p-2">
+		<div class="p-5 shadow rounded border">
+			<img src="/{{item.img}}" class="img-thumbnail">
+			<h2>{{item.name}}</h2>
+			<h5>{{item.price}} грн.</h5>
+			<a href="{{url_for('items_app.view_item',item_id=item.id)}}"><button class="btn btn-warning">Дивитись більше</button></a>
+		</div>
+	</div>
+	{% endfor %}
+</div>
+
+
+
+{% endblock %}

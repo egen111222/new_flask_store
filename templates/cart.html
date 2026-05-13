@@ -1,0 +1,64 @@
+{% extends 'layout.html' %}
+
+
+
+
+{%  block content %}
+<h2>Кошик Магазину</h2>
+
+
+
+
+Кількість товарів {{cart.count()}}
+
+
+{%if cart.items %}
+
+<h4>Товари в кошику</h4>
+<hr>
+{% for number,item in cart.numerated_items() %}
+	<div class="p-5 shadow rounded bordered">
+	<h3>{{item.name}}</h3>
+	<a href="{{url_for('cart_app.remove_from_cart',item_number=number)}}"><button class="btn btn-danger">Вилучити цей товар</button></a>
+	<hr>
+	</div>
+	
+{% endfor %}
+
+<hr>
+<h3>Загальна Вартість {{cart.get_price()}} грн.</h3>
+
+<hr>
+<a href="{{url_for('cart_app.clear')}}"><button class="btn btn-danger">Очистити весь кошик</button></a>
+
+<hr>
+<div class="container p-5 shadow rounded" align="center">
+	<h2>Форма замовлення</h2>
+	<hr>
+	<div class="container w-25">
+	<form method="POST">
+		{%for field in form %}
+			<h3>{{field.label}}</h3>
+				{{field(class="form-control")}}
+		{%endfor%}
+		<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+		<hr>
+		<button class="btn btn-primary">Оформити замовлення</button>
+	</form>
+	</div>
+</div>
+
+
+
+
+
+{% else %}
+
+<h2 align="center" class="p-5">Кошик порожній спочатку заповніть його</h2>
+
+{% endif %}
+
+
+
+
+{% endblock %}

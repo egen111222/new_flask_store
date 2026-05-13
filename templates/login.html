@@ -1,0 +1,29 @@
+{% extends 'layout.html' %}
+
+
+{% block content %}
+
+
+<div align="center">
+
+	<h2>Сторінка Входу до системи</h2>
+	<div class="w-25">
+		<form method="POST">
+		{%for field in form %}
+			<h3>{{field.label}}</h3>
+			{{field(class="form-control")}}
+		{%endfor%}
+		<hr>
+		<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+		<button class="btn btn-primary">Увійти до системи</button>
+		</form>
+	</div>
+</div>
+
+
+
+
+
+
+
+{%endblock%}
